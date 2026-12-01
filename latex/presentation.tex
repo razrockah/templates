@@ -1,0 +1,142 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% --- Presentation details: edit these ---
+\newcommand{\talktitle}{Title of the presentation}
+\newcommand{\talksubtitle}{Subtitle}
+\newcommand{\talkshorttitle}{Short title}
+\newcommand{\talkauthor}{Raz Rockah}
+\newcommand{\talksupervisor}{Prof.~Erez Gilad}
+\newcommand{\talkunit}{Department of Nuclear Engineering}
+\newcommand{\talkdate}{\monthyear}
+
+\input{beamer_preamble}
+
+\setbeamertemplate{title page}{%
+	\centering
+	\includegraphics[height=1cm]{bgu_logo.png}\hfill
+	\includegraphics[height=1cm]{klein_institute.jpg}\par
+	\vspace{1em}
+	{\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+	\vspace{0.5em}
+	{\color{bguorange}\rule{4cm}{1.5pt}\par}
+	\vspace{0.4em}
+	{\usebeamerfont{subtitle}\insertsubtitle\par}
+	\vspace{1em}
+	{\large\insertauthor\qquad\talksupervisor\par}
+	\vspace{0.9em}
+	{\small\itshape\insertinstitute\par}
+	\vspace{0.5em}
+	{\small\insertdate\par}
+}
+
+\title[\talkshorttitle]{\talktitle}
+\subtitle{\talksubtitle}
+\author{\talkauthor}
+\institute{\talkunit, Ben-Gurion University of the Negev}
+\date{\talkdate}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+	\titlepage
+\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{Motivation}
+	\begin{block}{Title of the block}
+		\begin{itemize}
+			\item \todo{First point.}
+			\item \todo{Second point.}
+			\item \todo{Third point.}
+		\end{itemize}
+	\end{block}
+	\begin{center}
+		\textbf{The one sentence the audience should remember}
+	\end{center}
+\end{frame}
+
+\begin{frame}{Equations}
+	A sentence that introduces the reactions of \nuc{6}{Li} and \nuc{7}{Li}:
+	\begin{align*}
+		&\nuc{6}{Li} + n_{\mathrm{thermal}} \,\longrightarrow\, \mathrm{T} + \alpha + 4.78\;\mathrm{MeV}
+		&& \text{(exothermic, no threshold)} \\[4pt]
+		&\nuc{7}{Li} + n_{\mathrm{fast}} \,\longrightarrow\, \mathrm{T} + \alpha + n' - 2.47\;\mathrm{MeV}
+		&& \text{(endothermic, threshold} \approx 2.8\;\text{MeV)}
+	\end{align*}
+	\begin{equation*}
+		\mathrm{TBR} = \frac{1}{S_n} \int_{V} \int_E
+		\sigma_{(n,\text{T})}(\mathbf{r},E) \, \phi (\mathbf{r},E) \, dE \, dV
+	\end{equation*}
+\end{frame}
+
+\section{Methodology}
+
+\begin{frame}{A figure next to text}
+	\begin{columns}[c]
+		\begin{column}{0.45\textwidth}
+			\centering
+			\includegraphics[height=0.6\textheight]{example-image}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\begin{itemize}
+				\item Monte Carlo codes: OpenMC~\cite{Openmc-2015} and Serpent~\cite{Leppanen-2015}
+				\item \todo{Nuclear data library.}
+				\item \todo{Tallied quantities.}
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\begin{table}
+		\caption{The model and the settings of the simulations.}
+		\centering
+		\small
+		\begin{tabularx}{0.95\textwidth}{@{}lX@{}}
+			\toprule
+			\textbf{Parameter} & \textbf{Value} \\
+			\midrule
+			Thickness & 100 cm \\
+			\midrule
+			Source & D--T neutrons at a 20 keV ion temperature \\
+			 & monodirectional (normal to the slab) \\
+			\midrule
+			Temperature & 900 K \\
+			Wall loading & 2.5 MW/m\tsup{2} \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+\end{frame}
+
+% \tableframe{tables/results.tex}{Caption of the table.}
+
+\section{Results}
+
+\begin{frame}
+	\begin{figure}
+		\centering
+		\includegraphics[height=0.78\textheight]{example-image}
+		\caption{\todo{Caption}~\cite{Openmc-2015}}
+	\end{figure}
+\end{frame}
+
+\figureframe{example-image-16x9.pdf}
+
+\section{Summary}
+
+\begin{frame}{Summary}
+	\begin{enumerate}
+		\item \todo{Conclusion 1.}
+		\item \todo{Conclusion 2.}
+		\item \todo{Next steps.}
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}[shrink=10]{References}
+	\bibliographystyle{unsrt}
+	\bibliography{references}
+	\strut % shrink fails on a frame that is empty, as this one is until bibtex has run
+\end{frame}
+
+\end{document}

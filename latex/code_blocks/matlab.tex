@@ -1,0 +1,45 @@
+\documentclass[12pt,a4paper]{article}
+\input{../preamble}
+\begin{document}
+
+\begin{lstlisting}[language=MatlabPlus,
+                   caption={Backward Euler on a logarithmic time mesh.},
+                   label={lst:matlab-example},
+                   emph={backward_euler}]
+year  = 365.25 * 86400;              % s
+times = logspace(log10(86400), log10(1e6 * year), 200);
+
+N = backward_euler(A, N0, times);
+fprintf("U-238 left after 1e6 y: %.6e atoms\n", N(end, 1));
+
+loglog(times / year, N(:, 1), 'LineWidth', 1.5);
+xlabel('time (y)');
+ylabel('atoms');
+
+%{
+  The function goes at the end of the script file,
+  or in its own file backward_euler.m.
+%}
+function N = backward_euler(A, N0, times)
+    % Solve dN/dt = A*N with the backward Euler method.
+    n = length(N0);
+    identity = speye(n);
+    N = zeros(length(times), n);     % one row per time, one column per nuclide
+
+    N_old = N0;
+    t_old = 0.0;
+    for k = 1:length(times)
+        dt = times(k) - t_old;
+        N_new = (identity - dt * A) \ N_old;        % one backward Euler step
+        N(k, :) = N_new';
+        N_old = N_new;
+        t_old = times(k);
+    end
+end
+\end{lstlisting}
+
+Listing~\ref{lst:matlab-example} solves \ml|(identity - dt * A) \ N_old| once
+per step. The transpose in \ml|N_new'| is not read as a string, and
+\ml|'LineWidth'| is.
+
+\end{document}

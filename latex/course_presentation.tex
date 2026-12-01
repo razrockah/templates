@@ -1,0 +1,136 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% --- Presentation details: edit these ---
+\newcommand{\talkcourse}{Name of the course}
+\newcommand{\talktitle}{Title of the presentation}
+\newcommand{\talkshorttitle}{Short title}
+\newcommand{\talkauthor}{Raz Rockah}
+\newcommand{\talkunit}{Department of Nuclear Engineering}
+\newcommand{\talkdate}{\today}
+
+% Uncomment to print the notes on the right half of each page (pdfpc --notes=right).
+% \def\shownotes{}
+
+\input{beamer_preamble}
+
+\ifdefined\shownotes
+	\usepackage{pgfpages}
+	\setbeameroption{show notes on second screen=right}
+\fi
+\setbeamercolor{note page}{bg=white}
+\setbeamertemplate{note page}[plain]
+\setbeamerfont{note page}{size=\scriptsize}
+
+\setbeamertemplate{title page}{%
+	\centering
+	\includegraphics[height=1cm]{bgu_logo.png}\hfill
+	\includegraphics[height=1cm]{klein_institute.jpg}\par
+	\vspace{1em}
+	{\usebeamerfont{subtitle}\insertsubtitle\par}
+	\vspace{0.5em}
+	{\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+	\vspace{0.5em}
+	{\color{bguorange}\rule{4cm}{1.5pt}\par}
+	\vspace{0.8em}
+	{\large\insertauthor\par}
+	\vspace{0.9em}
+	{\small\itshape\insertinstitute\par}
+	\vspace{0.5em}
+	{\small\insertdate\par}
+}
+
+\title[\talkshorttitle]{\talktitle}
+\subtitle{\talkcourse}
+\author{\talkauthor}
+\institute{\talkunit, Ben-Gurion University of the Negev}
+\date{\talkdate}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+	\titlepage
+\end{frame}
+\note{%
+	\begin{itemize}
+		\item \todo{Opening sentence.}
+		\item \todo{Plan of the talk.}
+	\end{itemize}}
+
+\begin{frame}{Outline}
+	\tableofcontents
+\end{frame}
+
+\section{Background}
+
+\begin{frame}{Background}
+	\begin{block}{The question}
+		\todo{What the talk explains, in one sentence.}
+	\end{block}
+	\begin{itemize}
+		\item \todo{What the audience already knows from the course.}
+		\item \todo{What is new.}
+	\end{itemize}
+\end{frame}
+\note{%
+	\begin{itemize}
+		\item \todo{What to say on this slide.}
+		\item \todo{Numbers worth having at hand.}
+	\end{itemize}}
+
+\section{Theory}
+
+\begin{frame}{The main equation}
+	\todo{A sentence that introduces the equation.}
+	\begin{equation*}
+		\frac{dN}{dt} = -\lambda N
+		\qquad\Longrightarrow\qquad
+		N(t) = N_0\, e^{-\lambda t}
+	\end{equation*}
+	\begin{itemize}
+		\item<2-> $N$: \todo{meaning and units}
+		\item<3-> $\lambda$: \todo{meaning and units}
+	\end{itemize}
+\end{frame}
+\note{%
+	\begin{itemize}
+		\item \todo{Where the equation comes from.}
+		\item \todo{Assumptions.}
+	\end{itemize}}
+
+\section{Example}
+
+\begin{frame}{A figure next to text}
+	\begin{columns}[c]
+		\begin{column}{0.45\textwidth}
+			\centering
+			\includegraphics[height=0.6\textheight]{example-image}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\begin{itemize}
+				\item \todo{What the figure shows.}
+				\item \todo{What to look at.}
+				\item Source: OpenMC~\cite{Openmc-2015}
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\figureframe{example-image-16x9.pdf}
+
+\section{Summary}
+
+\begin{frame}{Summary}
+	\begin{enumerate}
+		\item \todo{First thing to remember.}
+		\item \todo{Second thing to remember.}
+		\item \todo{Third thing to remember.}
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}[shrink=10]{References}
+	\bibliographystyle{unsrt}
+	\bibliography{references}
+	\strut % shrink fails on a frame that is empty, as this one is until bibtex has run
+\end{frame}
+
+\end{document}

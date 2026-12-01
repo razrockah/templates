@@ -1,0 +1,36 @@
+\documentclass[12pt,a4paper]{article}
+\input{../preamble}
+\begin{document}
+
+\begin{lstlisting}[language=PythonPlus,
+                   caption={Backward Euler on a logarithmic time mesh.},
+                   label={lst:python-example},
+                   emph={A_sparse}]
+import numpy as np
+from scipy import sparse
+from scipy.sparse.linalg import spsolve
+
+year = 365.25 * 86400                # s
+times = np.logspace(np.log10(86400), np.log10(1e6 * year), 200)
+
+identity = sparse.eye_array(n, format="csc")
+
+N = np.zeros((len(times), n))        # one row per time, one column per nuclide
+N_old = N0
+t_old = 0.0
+
+for k, t in enumerate(times):
+    dt = t - t_old
+    N_new = spsolve(identity - dt * A_sparse, N_old)        # one backward Euler step
+    N[k] = N_new
+    N_old = N_new
+    t_old = t
+
+print(f"U-238 left after 1e6 y: {N[-1, 0]:.6e} atoms")
+\end{lstlisting}
+
+Listing~\ref{lst:python-example} calls \py|spsolve(identity - dt * A_sparse, N_old)|
+once per step and stores the result in \py|N[k]|. The data come from the
+\code|curie| package.
+
+\end{document}

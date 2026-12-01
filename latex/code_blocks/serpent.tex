@@ -1,0 +1,42 @@
+\documentclass[12pt,a4paper]{article}
+\input{../preamble}
+\begin{document}
+
+\begin{lstlisting}[language=Serpent,
+                   caption={Decay of purified natural uranium with Serpent 2.1.31.},
+                   label={lst:serpent-example},
+                   emph={uranium}]
+% --- Decay of freshly purified natural uranium
+set title "Purified natural uranium, decay only"
+
+/* 300 kg of uranium metal. Only the number of atoms matters,
+   the density and the shape are placeholders. */
+mat uranium -19.05 burn 1 vol 15748.0
+92234.03c  5.4e-5
+92235.03c  7.204e-3
+92238.03c  0.992742
+
+% --- Geometry: bare sphere in vacuum
+surf 1 sph 0.0 0.0 0.0 15.55
+cell 1 0 uranium  -1
+cell 2 0 outside   1
+
+% --- Data libraries: ENDF/B-VIII.1
+set acelib "endfb81.xsdata"
+set declib "endfb81.dec"
+set nfylib "endfb81.nfy"
+
+% --- Neutron population: particles, active and inactive cycles
+set pop 1000 20 5
+
+% --- Depletion: CRAM, decay steps in days
+set bumode 2
+set inventory 922380 902340 912341 922340 902300 882260
+dep decstep 1 9 90 900
+\end{lstlisting}
+
+In Listing~\ref{lst:serpent-example} the card \sss|dep decstep 1 9 90 900|
+gives four decay steps, in days, and \sss|set bumode 2| selects CRAM. The
+output is written to \code|input_dep.m|.
+
+\end{document}

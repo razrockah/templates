@@ -1,0 +1,102 @@
+% Preamble of presentation.tex and course_presentation.tex. See ../README.md.
+
+% --- Fonts ---
+\usepackage[T1]{fontenc}
+\usepackage{tgbonum}
+\usepackage{tgschola}
+\usefonttheme{serif}
+
+% --- Packages ---
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{colortbl}
+
+% --- Theme ---
+\definecolor{bguorange}{RGB}{247,148,30}
+\definecolor{better}{RGB}{0,140,60}
+\definecolor{worse}{RGB}{200,30,30}
+
+\setbeamersize{text margin left=0.5cm, text margin right=0.5cm}
+\setbeamercolor{structure}{fg=bguorange}
+\setbeamercolor{normal text}{fg=black, bg=white}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{footline}{fg=black!55}
+\setbeamercolor{section in toc}{fg=black}
+\setbeamercolor{block title}{fg=white, bg=bguorange}
+\setbeamercolor{block body}{bg=bguorange!10}
+\setbeamercolor{bibliography item}{fg=black}
+\setbeamercolor{bibliography entry author}{fg=black}
+\setbeamercolor{bibliography entry title}{fg=black}
+\setbeamercolor{bibliography entry location}{fg=black!70}
+\setbeamercolor{bibliography entry note}{fg=black!70}
+
+\setbeamerfont{title}{series=\bfseries, size=\Large}
+\setbeamerfont{subtitle}{series=\mdseries, size=\normalsize}
+\setbeamerfont{frametitle}{series=\bfseries, size=\Large}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{caption}{size=\small}
+\setbeamerfont{bibliography item}{size=\footnotesize}
+\setbeamerfont{bibliography entry author}{size=\footnotesize}
+\setbeamerfont{bibliography entry title}{size=\footnotesize}
+\setbeamerfont{bibliography entry location}{size=\footnotesize}
+\setbeamerfont{bibliography entry note}{size=\footnotesize}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{sections/subsections in toc}[circle]
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+\setbeamertemplate{frametitle continuation}[from second]
+\setbeamertemplate{caption}{\centering\insertcaption\par}
+\setbeamertemplate{page number in head/foot}[appendixframenumber]
+
+\setbeamertemplate{frametitle}{%
+	\vspace{0.9em}%
+	{\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
+	\vspace{0.35em}%
+	{\color{bguorange}\hrule height 1.2pt}%
+}
+
+\setbeamertemplate{footline}{%
+	\usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+	\hbox to \paperwidth{\hskip 1cm \insertshorttitle \hfill \usebeamertemplate{page number in head/foot}\hskip 1cm}%
+	\vskip 0.7em%
+}
+
+% --- Commands ---
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+\newcommand{\tsup}[1]{\textsuperscript{#1}}
+\newcommand{\tsub}[1]{\textsubscript{#1}}
+\DeclareRobustCommand{\nuc}[2]{\ifmmode{}^{#1}\mathrm{#2}\else\textsuperscript{#1}#2\fi}
+\pdfstringdefDisableCommands{\def\nuc#1#2{#2-#1}\def\translate#1{#1}}
+\newcommand{\monthyear}{\ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\ \number\year}
+
+\graphicspath{ {./figures/} }
+
+% \figureframe{file.pdf}: one figure that fills the whole slide. A missing file is skipped.
+\newcommand{\figureframe}[1]{%
+	\IfFileExists{#1}{%
+		{\usebackgroundtemplate{\parbox[c][\paperheight][c]{\paperwidth}{\centering
+			\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{#1}}}%
+		\begin{frame}[plain]
+		\end{frame}}%
+	}{}%
+}
+
+% \tableframe{file.tex}{caption}: one table read from a file. A missing file is skipped.
+\newcommand{\tableframe}[2]{%
+	\IfFileExists{#1}{%
+		\begin{frame}
+			\begin{table}
+				\centering
+				\adjustbox{max width=\textwidth}{\input{#1}}
+				\caption{#2}
+			\end{table}
+		\end{frame}%
+	}{}%
+}

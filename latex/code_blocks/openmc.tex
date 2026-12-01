@@ -1,0 +1,51 @@
+\documentclass[12pt,a4paper]{article}
+\input{../preamble}
+\begin{document}
+
+\begin{lstlisting}[language=OpenMC,
+                   caption={Decay of purified natural uranium with OpenMC 0.16.0.},
+                   label={lst:openmc-example},
+                   emph={uranium}]
+import numpy as np
+import openmc
+import openmc.deplete
+
+# 300 kg of freshly purified natural uranium
+uranium = openmc.Material(name="natural uranium")
+uranium.add_element("U", 1.0)
+uranium.set_density("g/cm3", 19.05)
+uranium.volume = 300.0e3 / 19.05                # cm3, fixes the mass
+uranium.depletable = True
+
+# bare sphere in vacuum
+sphere = openmc.Sphere(r=15.55, boundary_type="vacuum")
+cell = openmc.Cell(name="uranium", fill=uranium, region=-sphere)
+
+# transport settings: needed for a complete model, not used at zero power
+settings = openmc.Settings()
+settings.particles = 1000
+settings.batches = 20
+settings.inactive = 5
+settings.source = openmc.IndependentSource(space=openmc.stats.Point())
+
+model = openmc.Model(openmc.Geometry([cell]), openmc.Materials([uranium]), settings)
+
+# decay only: at zero power OpenMC skips the transport solve
+day = 86400.0                                   # s
+times = np.geomspace(day, 1.0e6 * 365.25 * day, 81)
+steps = np.diff(times, prepend=0.0)             # OpenMC wants step lengths
+
+operator = openmc.deplete.CoupledOperator(model, chain_file="chain_endfb81.xml")
+integrator = openmc.deplete.PredictorIntegrator(
+    operator, steps, power=0.0, timestep_units="s", solver="cram48")
+integrator.integrate()
+
+results = openmc.deplete.Results("depletion_results.h5")
+time_s, atoms = results.get_atoms(uranium, "Th234", time_units="s")
+\end{lstlisting}
+
+Listing~\ref{lst:openmc-example} sets \omc|power=0.0| in
+\omc|openmc.deplete.PredictorIntegrator|, so only the decay part of the
+burnup matrix is left. The results are written to \code|depletion_results.h5|.
+
+\end{document}

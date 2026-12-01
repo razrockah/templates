@@ -1,0 +1,130 @@
+\documentclass[12pt,a4paper]{article}
+\input{preamble}
+
+% --- Homework details: edit these ---
+\newcommand{\hwcourse}{Name of the course}
+\newcommand{\hwtitle}{Homework 1}
+\newcommand{\hwauthor}{Raz Rockah}
+\newcommand{\hwid}{000000000}
+\newcommand{\hwlecturer}{Prof.~Erez Gilad}
+\newcommand{\hwunit}{Department of Nuclear Engineering}
+\newcommand{\hwdate}{\today}
+
+% --- Footer and section rule, as in presentation.tex ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize\color{black!55}\hwcourse, \hwtitle}
+\fancyfoot[R]{\scriptsize\color{black!55}\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}[{\color{bguorange}\titlerule[1.2pt]}]
+
+\usepackage{enumitem}
+
+\graphicspath{ {./figures/} }
+
+% --- Questions ---
+% \question or \question[Subject]: the heading "Question 1: Subject"
+\newcounter{question}
+\newcommand{\question}[1][]{%
+	\stepcounter{question}%
+	\section*{Question \thequestion\if\relax\detokenize{#1}\relax\else: #1\fi}}
+
+% parts: the items are labelled (a), (b), ...
+\newenvironment{parts}{\begin{enumerate}[label=\textbf{(\alph*)}, leftmargin=*]}{\end{enumerate}}
+
+% answer: a box around a final answer
+\newtcolorbox{answer}{colback=bguorange!10, colframe=bguorange, boxrule=0.6pt, arc=2pt,
+	left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[height=1.2cm]{bgu_logo.png}\hfill
+	\includegraphics[height=1.2cm]{klein_institute.jpg}\par
+	\vspace{1.5em}
+	{\large\hwcourse\par}
+	\vspace{0.4em}
+	{\LARGE\bfseries\hwtitle\par}
+	\vspace{0.5em}
+	{\color{bguorange}\rule{4cm}{1.5pt}\par}
+	\vspace{0.6em}
+	{\large\hwauthor\quad(ID \hwid)\par}
+	\vspace{0.4em}
+	{\small Submitted to \hwlecturer\par}
+	{\small\itshape\hwunit, Ben-Gurion University of the Negev\par}
+	{\small\hwdate\par}
+\end{center}
+
+\question[Radioactive decay]
+
+A sample holds $N_0$ atoms of a nuclide with the decay constant $\lambda$.
+
+\begin{parts}
+	\item Find the number of atoms as a function of time.
+
+	The number of atoms follows
+	\begin{equation}
+		\frac{dN}{dt} = -\lambda N, \qquad N(0) = N_0 .
+		\label{eq:decay}
+	\end{equation}
+	Separating the variables in equation~\eqref{eq:decay} and integrating from $0$ to $t$ gives
+	\begin{answer}
+		\[ N(t) = N_0\, e^{-\lambda t} \]
+	\end{answer}
+
+	\item Find the half-life.
+
+	Setting $N(\hlife) = N_0/2$ gives
+	\begin{answer}
+		\[ \hlife = \frac{\ln 2}{\lambda} \]
+	\end{answer}
+\end{parts}
+
+\question[Numerical solution]
+
+The equation is solved with the forward Euler method (Listing~\ref{lst:euler}).
+
+\begin{lstlisting}[language=PythonPlus,
+                   caption={Forward Euler for the decay equation.},
+                   label={lst:euler}]
+import numpy as np
+
+decay_constant = np.log(2) / 3600        # 1/s, half-life of one hour
+dt = 60.0                                # s
+times = np.arange(0.0, 7200.0 + dt, dt)
+
+N = np.zeros(len(times))
+N[0] = 1.0e20
+for k in range(len(times) - 1):
+    N[k + 1] = N[k] - dt * decay_constant * N[k]
+\end{lstlisting}
+
+\begin{table}[H]
+	\centering
+	\caption{\todo{The error for each time step.}}
+	\label{tab:error}
+	\begin{tabular}{@{}cc@{}}
+		\toprule
+		\textbf{Time step} (s) & \textbf{Relative error at 2 h} \\
+		\midrule
+		60 & \todo{value} \\
+		6 & \todo{value} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{example-image-16x9}
+	\caption{\todo{Caption.}}
+	\label{fig:solution}
+\end{figure}
+
+\question
+
+\todo{Answer.}
+
+\end{document}

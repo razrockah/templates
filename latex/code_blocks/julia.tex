@@ -1,0 +1,32 @@
+\documentclass[12pt,a4paper]{article}
+\input{../preamble}
+\begin{document}
+
+\begin{lstlisting}[language=Julia,
+                   caption={CRAM of order 16, each time reached in one step from $t = 0$.},
+                   label={lst:julia-example},
+                   emph={A_sparse}]
+using LinearAlgebra, SparseArrays, Printf
+
+year = 365.25 * 86400                # s
+times = 10 .^ range(log10(86400), log10(1e6 * year), length = 200)
+
+#= α0, α and θ are the coefficients of the partial fraction
+   form of the approximation =#
+N = zeros(length(times), n)          # one row per time, one column per nuclide
+for (k, t) in enumerate(times)
+    N_t = α0 .* N0
+    for (αj, θj) in zip(α, θ)
+        y = (A_sparse * t - θj * I) \ complex(N0)        # one complex sparse solve
+        N_t .+= 2 .* real.(αj .* y)
+    end
+    N[k, :] = N_t
+end
+
+@printf("U-238 left after 1e6 y: %.6e atoms\n", N[end, 1])
+\end{lstlisting}
+
+Listing~\ref{lst:julia-example} needs eight solves per time, one for each
+pair \jl|(αj, θj)|, and adds \jl|2 .* real.(αj .* y)| to the result.
+
+\end{document}
