@@ -16,6 +16,7 @@ latex/
 plots/
   plotstyle.py              matplotlib
   plotstyle.m               MATLAB, R2025a or newer
+  plotstyle.jl              Julia, Plots.jl
 previews/                   the compiled PDF of every template, an example plot of each plot style
 ```
 
@@ -61,3 +62,4 @@ Figures are 160 x 90 mm, the size of a 16:9 slide, with 10 pt text.
 
 - Python: `import plotstyle` before plotting. The copy that Python imports is `~/projects/plotstyle.py`; keep the two the same.
 - MATLAB: `addpath('~/templates/plots'); plotstyle` before plotting. Save PNG files with `exportgraphics(gcf, 'name.png', 'Resolution', 300)`.
+- Julia: `include(expanduser("~/templates/plots/plotstyle.jl"))` before plotting, with Plots.jl and its default GR backend. The size is right for `savefig("name.pdf")`; a PNG has 1888 x 1062 pixels, 300 dpi at the same size. The font is Computer Modern, not TeX Gyre Schola, and the colors are those of Plots.

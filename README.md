@@ -1,6 +1,6 @@
 # templates
 
-LaTeX templates (article, homework, two presentations, code blocks) and plot styles for Python and MATLAB.
+LaTeX templates (article, homework, two presentations, code blocks) and plot styles for Python, MATLAB and Julia.
 
 The compiled examples are in `previews/`. Everything else is explained in [DOCUMENTATION.md](DOCUMENTATION.md).
 
@@ -48,3 +48,13 @@ plotstyle
 ```
 
 Needs MATLAB R2025a or newer.
+
+## Julia
+
+Run this before plotting:
+
+```julia
+include(expanduser("~/templates/plots/plotstyle.jl"))
+```
+
+Needs the Plots package.
