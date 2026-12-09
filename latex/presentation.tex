@@ -6,33 +6,37 @@
 \newcommand{\talkshorttitle}{Short title}
 \newcommand{\talkauthor}{Raz Rockah}
 \newcommand{\talksupervisor}{Prof.~Erez Gilad}
-\newcommand{\talkunit}{Department of Nuclear Engineering}
+\newcommand{\talkunit}{Unit of Nuclear Engineering}
+\newcommand{\talkinstitute}{Klein Institute for Nuclear Science and Engineering}
 \newcommand{\talkdate}{\monthyear}
 
 \input{beamer_preamble}
 
+% the title page: the text in the middle of the page and the two logos at the bottom, with a rule under the title
 \setbeamertemplate{title page}{%
-	\centering
-	\includegraphics[height=1cm]{bgu_logo.png}\hfill
-	\includegraphics[height=1cm]{klein_institute.jpg}\par
-	\vspace{1em}
-	{\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
-	\vspace{0.5em}
-	{\color{bguorange}\rule{4cm}{1.5pt}\par}
-	\vspace{0.4em}
-	{\usebeamerfont{subtitle}\insertsubtitle\par}
-	\vspace{1em}
-	{\large\insertauthor\qquad\talksupervisor\par}
-	\vspace{0.9em}
-	{\small\itshape\insertinstitute\par}
-	\vspace{0.5em}
-	{\small\insertdate\par}
+	\parbox[c][0.9\paperheight][s]{\textwidth}{\centering
+		\vfill
+		{\usebeamerfont{title}\LARGE\usebeamercolor[fg]{title}\inserttitle\par}
+		\vspace{0.9em}
+		{\color{bguorange}\rule{4cm}{1.5pt}\par}
+		\vspace{1.3em}
+		% the speaker in bold, next to the supervisor
+		{\large\textbf{\insertauthor}\qquad\talksupervisor\par}
+		\vspace{0.7em}
+		{\small\itshape\insertinstitute\par}
+		\vspace{1.3em}
+		% the subtitle (the conference) and the date on one line, in grey
+		{\small\color{black!60}\insertsubtitle\;\;$\cdot$\;\;\insertdate\par}
+		\vfill
+		\includegraphics[height=1cm]{bgu_logo.png}\hfill
+		\includegraphics[height=1cm]{klein_institute.jpg}\par
+	}%
 }
 
 \title[\talkshorttitle]{\talktitle}
 \subtitle{\talksubtitle}
 \author{\talkauthor}
-\institute{\talkunit, Ben-Gurion University of the Negev}
+\institute{\talkunit, Ben-Gurion University of the Negev\\ \talkinstitute}
 \date{\talkdate}
 
 \begin{document}

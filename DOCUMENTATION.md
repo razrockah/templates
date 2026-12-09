@@ -24,6 +24,8 @@ previews/                   the compiled PDF of every template, an example plot 
 
 Copy the template with its preamble (`preamble.tex` for the article and the homework, `beamer_preamble.tex` for the presentations), `figures/` and `references.bib`. Edit the details block at the top and compile in the folder of the file:
 
+The title page of the two presentations has the title in the middle with an orange rule under it, the author (in bold) and the unit and institute (`\talkunit`, `\talkinstitute`) under it, the subtitle or the course and the date in grey on one line, and the two logos at the bottom.
+
     latexmk -pdf article.tex
 
 ### Code blocks
